@@ -119,6 +119,10 @@ summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:fl
 summary::after{content:"+";color:var(--gold);font-size:26px;font-weight:400}
 details[open] summary::after{content:"–"}
 details p{margin:10px 0 0;color:var(--muted);max-width:70ch}
+.contact{margin-top:36px;background:var(--tile);border-radius:18px;padding:clamp(22px,3vw,32px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.contact h3{font-size:32px;margin-bottom:6px}
+.contact p{margin:0;color:var(--muted)}
+.contact-links{display:flex;gap:12px;flex-wrap:wrap}
 /* rsvp */
 .rsvp{max-width:680px;margin:0 auto}
 form{margin-top:28px;display:grid;gap:20px}
@@ -149,7 +153,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <a class="brand" href="#top">Run out the <span>clock</span></a>
     <div class="links">
-      <a href="#idea">The Idea</a><a href="#how">How It Works</a><a href="#schedule">Schedule</a><a href="#where">Where</a><a href="#faq">FAQ</a>
+      <a href="#idea">The Idea</a><a href="#how">How It Works</a><a href="#schedule">Schedule</a><a href="#where">Where</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </div>
     <a class="btn" href="#rsvp">I'm In</a>
   </div>
@@ -262,6 +266,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <details><summary>Can I walk?</summary><p>Yes. A 4.167-mile yard at a brisk walk fits inside the hour for a lot of people, and the hour is a target, not a cutoff.</p></details>
     <details><summary>Is this an official race?</summary><p>No. It's a group run organized by friends, with no bibs, no timing and no results. Everyone runs at their own risk and looks out for each other.</p></details>
     <details><summary>Why let you know I'm coming?</summary><p>So we know roughly how many people to expect at each start, and so we can send you updates if the location or plans change.</p></details>
+    <div class="contact" id="contact">
+      <div>
+        <h3>Get In Touch</h3>
+        <p>Reach out with questions! Matt Romkey is happy to help.</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn" href="mailto:matt.romkey@gmail.com">matt.romkey@gmail.com</a>
+        <a class="btn ghost" href="https://www.instagram.com/romkeymm/">@romkeymm</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -293,6 +307,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>Run Out the Clock · A New Year's Eve backyard ultra · Raccoon River Park</span>
+    <span>Questions? <a href="mailto:matt.romkey@gmail.com">matt.romkey@gmail.com</a> · <a href="https://www.instagram.com/romkeymm/">@romkeymm</a></span>
     <span>An unofficial group run. Run at your own risk.</span>
   </div>
 </footer>
