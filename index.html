@@ -138,7 +138,8 @@ textarea{min-height:96px;resize:vertical}
 .chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--tile);font:600 15px 'JetBrains Mono',monospace;white-space:nowrap}
 .chip input:checked+span{background:var(--gold);border-color:var(--gold);color:#14110A}
 .chip.all span{font-family:Inter,sans-serif}
-.err{color:#FF9B8A;font-size:15px;min-height:1.2em;margin:0}
+.err{color:#FF9B8A;font-size:15px;margin:0}
+.err:empty{display:none}
 .done{background:var(--tile);border:1px solid var(--gold);border-radius:18px;padding:28px;text-align:center}
 .done h3{font-size:36px;color:var(--gold)}
 .preview{font-size:14px;color:var(--muted);margin:0}
