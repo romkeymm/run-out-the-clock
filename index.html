@@ -129,7 +129,7 @@ details p{margin:10px 0 0;color:var(--muted);max-width:70ch}
 form{margin-top:28px;display:grid;gap:20px}
 label{font-weight:600;display:block;margin-bottom:8px}
 label small{color:var(--muted);font-weight:400}
-input[type=text],input[type=email],input[type=number],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px}
 textarea{min-height:96px;resize:vertical}
 .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -279,9 +279,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <form id="form" novalidate>
       <div class="row">
         <div><label for="f-name">Name</label><input id="f-name" type="text" autocomplete="name" required></div>
-        <div><label for="f-party">How many of you? <small>incl. you</small></label><input id="f-party" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+        <div><label for="f-party">Attendees <small>(Including You)</small></label><input id="f-party" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
       </div>
-      <div><label for="f-email">Email <small>(for updates)</small></label><input id="f-email" type="email" autocomplete="email" required></div>
+      <div class="row">
+        <div><label for="f-email">Email <small>(For Updates)</small></label><input id="f-email" type="email" autocomplete="email" required></div>
+        <div><label for="f-phone">Mobile <small>(For Updates)</small></label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Optional"></div>
+      </div>
       <fieldset style="border:0;padding:0;margin:0">
         <legend style="font-weight:600;margin-bottom:10px">Which yards are you planning on? <small style="color:var(--muted);font-weight:400">Best guess is fine</small></legend>
         <div class="chips" id="chips"></div>
@@ -309,7 +312,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>Run Out the Clock · A New Year's Eve backyard ultra · Raccoon River Park</span>
+    <span>Run Out the Clock · A New Year's Eve Backyard Ultra · Raccoon River Park</span>
     <span>Questions? <a href="mailto:contact@iowaultra.com">contact@iowaultra.com</a> · <a href="https://www.instagram.com/iowaultra/">@iowaultra</a></span>
     <span>An unofficial group run. Run at your own risk.</span>
   </div>
@@ -509,8 +512,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const picked = yards.filter(y => y.checked).map(y => y.value);
     if (!name) { err.textContent = "Add your name so we know who's coming."; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "That email doesn't look right."; return; }
+    const phone = document.getElementById("f-phone").value.trim();
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (phone && (phoneDigits.length < 10 || phoneDigits.length > 15)) { err.textContent = "That mobile number doesn't look right."; return; }
     if (!picked.length) { err.textContent = "Pick at least one yard (a best guess is fine)."; return; }
-    const row = { name, email, party_size: party, yards: picked, all_twelve: picked.length === 12, note: document.getElementById("f-note").value.trim() || null };
+    const row = { name, email, phone: phone || null, party_size: party, yards: picked, all_twelve: picked.length === 12, note: document.getElementById("f-note").value.trim() || null };
     const done = msg => {
       form.hidden = true;
       const box = document.getElementById("done");
