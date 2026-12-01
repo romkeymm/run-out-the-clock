@@ -41,7 +41,8 @@ nav .links a:hover{color:var(--ink)}
 .hero{position:relative;text-align:center;overflow:hidden;padding-top:clamp(56px,8vw,110px)}
 .confetti{position:absolute;inset:0;pointer-events:none}
 .confetti i{position:absolute;display:block;border-radius:2px}
-.kicker{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);letter-spacing:.14em;font-size:clamp(13px,1.6vw,17px);text-transform:uppercase}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.kicker{transition:opacity .35s;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--gold);letter-spacing:.14em;font-size:clamp(13px,1.6vw,17px);text-transform:uppercase}
 .clock{display:flex;justify-content:center;align-items:center;gap:clamp(6px,1.2vw,14px);margin:28px auto 30px}
 .tile{position:relative;width:clamp(62px,12vw,150px);aspect-ratio:150/216;background:var(--tile);border-radius:clamp(8px,1.2vw,14px);overflow:hidden;font:700 clamp(68px,13vw,164px)/1 'JetBrains Mono',monospace;color:var(--ink)}
 .tile .col{position:absolute;inset:0 0 auto 0;display:flex;flex-direction:column}
@@ -140,8 +141,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header class="band hero" id="top">
   <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
   <div class="wrap" style="position:relative">
-    <div class="kicker">You're invited to ring in 2027</div>
+    <div class="kicker" id="kicker">You're invited to ring in 2027</div>
     <div class="clock" role="img" aria-label="Flip clock rolling from 23:59 to midnight">
       <div class="tile"><div class="col" id="c0"></div><div class="split"></div></div>
       <div class="tile"><div class="col" id="c1"></div><div class="split"></div></div>
@@ -166,6 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="cta">
       <a class="btn" href="#rsvp">Let us know you're coming</a>
       <a class="btn ghost" href="#idea">What is this?</a>
+      <button class="btn ghost" type="button" id="replay" hidden>Replay the countdown</button>
     </div>
   </div>
 </header>
@@ -331,16 +334,74 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   const settle = () => state.forEach((v, i) => place(i, v, 0));
   settle();
   new ResizeObserver(settle).observe(document.querySelector(".clock"));
-  if (reduce) { state = [0, 0, 0, 4]; settle(); }
-  else {
-    const at = (t, fn) => setTimeout(fn, t);
+
+  // confetti burst from the clock at midnight
+  const hero = document.getElementById("top");
+  const fx = document.getElementById("fx");
+  const ctx = fx.getContext("2d");
+  const kicker = document.getElementById("kicker");
+  const replay = document.getElementById("replay");
+  const burstCols = ["#F2C14E", "#FFF1C7", "#F4EFE6", "#C99A2E"];
+  let parts = [], raf = 0, t0 = 0, timers = [];
+  function sizeFx() {
+    const r = window.devicePixelRatio || 1;
+    fx.width = hero.clientWidth * r; fx.height = hero.clientHeight * r;
+    ctx.setTransform(r, 0, 0, r, 0, 0);
+  }
+  function burst() {
+    sizeFx();
+    const hb = hero.getBoundingClientRect(), cb = document.querySelector(".clock").getBoundingClientRect();
+    const cx = cb.left - hb.left + cb.width / 2, cy = cb.top - hb.top + cb.height / 2;
+    const scale = Math.min(1.4, Math.max(0.55, hero.clientWidth / 1100));
+    parts = Array.from({ length: 180 }, () => {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.7, sp = (700 + Math.random() * 1100) * scale;
+      return { x: cx + (Math.random() - 0.5) * cb.width * 0.8, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        w: 10 + Math.random() * 12, h: 6 + Math.random() * 5, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14,
+        c: burstCols[Math.floor(Math.random() * 4)], d: Math.random() * 0.12 };
+    });
+    t0 = performance.now();
+    cancelAnimationFrame(raf);
+    const frame = now => {
+      const t = (now - t0) / 1000;
+      ctx.clearRect(0, 0, fx.width, fx.height);
+      let alive = 0;
+      for (const q of parts) {
+        const s = t - q.d; if (s <= 0) { alive++; continue; }
+        const k = (1 - Math.exp(-1.8 * s)) / 1.8;
+        const x = q.x + q.vx * k, y = q.y + q.vy * k + 900 * (s - k) / 1.8;
+        if (y > hero.clientHeight + 40) continue;
+        alive++;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(q.r + q.vr * s); ctx.scale(1, Math.cos(q.vr * s * 0.7));
+        ctx.fillStyle = q.c; ctx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); ctx.restore();
+      }
+      if (alive && t < 9) raf = requestAnimationFrame(frame); else ctx.clearRect(0, 0, fx.width, fx.height);
+    };
+    raf = requestAnimationFrame(frame);
+    const clock = document.querySelector(".clock");
+    clock.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)" }, { transform: "scale(0.98)" }, { transform: "scale(1)" }], { duration: 600, easing: "ease-out" });
+  }
+  function setKicker(txt) {
+    kicker.style.opacity = 0;
+    timers.push(setTimeout(() => { kicker.textContent = txt; kicker.style.opacity = 1; }, 350));
+  }
+  function run() {
+    timers.forEach(clearTimeout); timers = [];
+    cancelAnimationFrame(raf); ctx.clearRect(0, 0, fx.width, fx.height);
+    state = [0, 0, 0, 0]; settle();
+    kicker.textContent = "You're invited to ring in 2027"; kicker.style.opacity = 1;
+    replay.hidden = true;
+    const at = (t, fn) => timers.push(setTimeout(fn, t));
     [1, 2, 3, 4].forEach((n, k) => at(900 + k * 900, () => { state[3] = n; place(3, n, 420); }));
-    at(4900, () => { state[3] = 4; });
     at(6200, () => { state[3] = 5; place(3, 5, 650); });
     at(6350, () => { state[2] = 1; place(2, 1, 650); });
     at(6500, () => { state[1] = 1; place(1, 1, 650); });
     at(6650, () => { state[0] = 1; place(0, 1, 650); });
+    at(7250, () => { burst(); setKicker("Welcome to 2027 · 50 miles later"); });
+    at(9500, () => { replay.hidden = false; });
   }
+  replay.addEventListener("click", run);
+  if (reduce) { state = [1, 1, 1, 5]; settle(); kicker.textContent = "Welcome to 2027 · 50 miles later"; }
+  else run();
 
   // countdown to the first yard: Dec 31, 2026 at noon Central (18:00 UTC)
   const start = Date.UTC(2026, 11, 31, 18, 0, 0);
