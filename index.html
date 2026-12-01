@@ -31,7 +31,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--gold)}
 .wrap{max-width:1120px;margin:0 auto}
-.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,18px)}
 .band.alt{background:var(--band)}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;margin:0;text-wrap:balance}
 h2{font-size:clamp(36px,5vw,56px)}
@@ -149,9 +149,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <a class="brand" href="#top">Run out the <span>clock</span></a>
     <div class="links">
-      <a href="#idea">The idea</a><a href="#how">How it works</a><a href="#schedule">Schedule</a><a href="#where">Where</a><a href="#faq">FAQ</a>
+      <a href="#idea">The Idea</a><a href="#how">How It Works</a><a href="#schedule">Schedule</a><a href="#where">Where</a><a href="#faq">FAQ</a>
     </div>
-    <a class="btn" href="#rsvp">I'm in</a>
+    <a class="btn" href="#rsvp">I'm In</a>
   </div>
 </nav>
 
@@ -183,8 +183,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <p class="note" id="count-label" style="text-align:center">until the first yard starts, Dec 31 at noon</p>
     <div class="cta">
-      <a class="btn" href="#rsvp">Let us know you're coming</a>
-      <a class="btn ghost" href="#idea">What is this?</a>
+      <a class="btn" href="#rsvp">Let Us Know You're Coming</a>
+      <a class="btn ghost" href="#idea">What Is This?</a>
     </div>
   </div>
 </header>
@@ -198,7 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>Bring a friend who's never run a backyard ultra. Bring the friend who's run ten. There's room for both on the loop.</p>
     </div>
     <div class="bigrule">
-      <small>The only rule</small>
+      <small>Your Target</small>
       <h3>Start on the hour.</h3>
       <p style="margin:0;color:var(--muted)">Everything else is up to you.</p>
       <ul>
@@ -281,7 +281,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </fieldset>
       <div><label for="f-note">Anything else? <small>(optional)</small></label><textarea id="f-note" placeholder="First backyard ultra, bringing a friend, going for all 12…"></textarea></div>
       <p class="err" id="err" role="alert"></p>
-      <div><button class="btn" type="submit" id="submit">I'm in</button></div>
+      <div><button class="btn" type="submit" id="submit">I'm In</button></div>
     </form>
     <div class="done" id="done" hidden>
       <h3>See you on the loop</h3>
@@ -477,7 +477,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       done(`Thanks, ${name}. You're down for ${summary}. We'll email ${email} if anything changes.`);
     } catch (x) {
       err.textContent = "Something went wrong saving your RSVP. Try again in a minute.";
-      btn.disabled = false; btn.textContent = "I'm in";
+      btn.disabled = false; btn.textContent = "I'm In";
     }
   });
 }
