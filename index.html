@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run Out the Clock</title>
-<meta name="description" content="A New Year's Eve backyard ultra at Raccoon River Park. A 4.167-mile yard every hour from noon to midnight. Run 1 yard or all 12.">
+<meta name="description" content="Your last run of the year. Your longest run of the year. A New Year's Eve backyard ultra at Raccoon River Park. A 4.167-mile yard every hour from noon to midnight. Run 1 yard or all 12.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Run Out the Clock">
 <meta property="og:title" content="Run Out the Clock: A New Year's Eve Backyard Ultra">
-<meta property="og:description" content="Dec 31, noon to midnight at Raccoon River Park. A 4.167-mile yard every hour. Run 1 yard or all 12; everyone's welcome.">
+<meta property="og:description" content="Your last run of the year. Your longest run of the year. Dec 31, noon to midnight at Raccoon River Park. A 4.167-mile yard every hour. Run 1 yard or all 12; everyone's welcome.">
 <meta property="og:url" content="https://iowaultra.com/">
 <meta property="og:image" content="https://iowaultra.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -107,6 +107,8 @@ nav .links a:hover{color:var(--ink)}
 .yard .m{font-family:'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap}
 .yard.last .t,.yard.last .m{color:var(--gold)}
 .note{color:var(--muted);font-size:15px;margin-top:18px}
+.tagline{font-size:clamp(17px,2.2vw,22px);font-weight:600;margin:18px 0 0;line-height:1.35}
+.tagline em{font-style:normal;color:var(--gold)}
 /* where + bring */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
 .card{background:var(--tile);border-radius:18px;padding:clamp(22px,3vw,32px)}
@@ -177,6 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="replay-row"><button class="replay" type="button" id="replay" aria-label="Replay the countdown" style="visibility:hidden">↻ Replay</button></div>
     <h1>Run out the <span>clock</span></h1>
     <p class="sub">A New Year's Eve backyard ultra</p>
+    <p class="tagline">Your last run of the year. <em>Your longest run of the year.</em></p>
     <div class="facts">
       <div><small>WHEN</small><strong>Dec 31 → Jan 1</strong></div>
       <div><small>DISTANCE</small><strong>4.167 mi / hour</strong></div>
@@ -275,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band alt" id="rsvp">
   <div class="rsvp">
     <h2>Let us know <em>you're coming</em></h2>
-    <p class="lede">Takes 30 seconds. Not a commitment; you can still show up for different yards on the day.</p>
+    <p class="lede"><strong>Make your last run of the year, your longest run of the year.</strong> Takes 30 seconds. Not a commitment; you can still show up for different yards on the day.</p>
     <form id="form" novalidate>
       <div class="row">
         <div><label for="f-name">Name</label><input id="f-name" type="text" autocomplete="name" required></div>
