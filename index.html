@@ -25,6 +25,20 @@ function gtag(){dataLayer.push(arguments);}
 gtag("js", new Date());
 gtag("config", "G-4KY2JF733N", { allow_google_signals: false, allow_ad_personalization_signals: false });
 </script>
+<!-- Meta Pixel: page views, plus "CompleteRegistration" when an RSVP saves. autoConfig is off so Meta doesn't collect button clicks or form details on its own. Never send names, emails, phones or notes. -->
+<script>
+const META_PIXEL_ID = ""; // from Meta Events Manager; nothing loads while this is empty
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script",
+  "https://connect.facebook.net/en_US/fbevents.js");
+  fbq("set", "autoConfig", false, META_PIXEL_ID);
+  fbq("init", META_PIXEL_ID);
+  fbq("track", "PageView");
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -329,6 +343,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span>Run Out the Clock · A New Year's Eve Backyard Ultra · Walnut Woods Trail</span>
     <span>Questions? <a href="mailto:contact@iowaultra.com">contact@iowaultra.com</a> · <a href="https://www.instagram.com/iowaultra/">@iowaultra</a></span>
     <span>An unofficial group run. Run at your own risk.</span>
+    <span>This site uses Google Analytics and the Meta Pixel (cookies) to count visits and signups and may use them to show ads to past visitors. <a href="https://www.aboutads.info/choices">Opt out of ad tracking</a></span>
   </div>
 </footer>
 
@@ -551,6 +566,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       });
       if (!res.ok) throw new Error(res.status);
       if (typeof gtag === "function") gtag("event", "sign_up", { method: "rsvp", yards: picked.length, party_size: party });
+      if (typeof fbq === "function") fbq("track", "CompleteRegistration", { content_name: "Run Out the Clock RSVP" });
       popAt(btn, 90, 1100);
       done(`Thanks, ${name}. You're down for ${summary}. We'll email ${email} if anything changes.`);
     } catch (x) {
