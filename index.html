@@ -634,6 +634,12 @@ const near = new IntersectionObserver(async seen => {
   if (!seen.some(e => e.isIntersecting)) return;
   near.disconnect();
   try {
+    // fetch every piece at once instead of one after another
+    for (const f of ["maplibre-gl.mjs", "course.json"]) {
+      const l = document.createElement("link");
+      if (f.endsWith("json")) { l.rel = "preload"; l.as = "fetch"; l.crossOrigin = "anonymous"; } else l.rel = "modulepreload";
+      l.href = "map/" + f; document.head.append(l);
+    }
     const css = document.createElement("link");
     css.rel = "stylesheet"; css.href = "map/maplibre-gl.css";
     const styled = new Promise((ok, no) => { css.onload = ok; css.onerror = no; });
@@ -648,7 +654,7 @@ const near = new IntersectionObserver(async seen => {
     img.alt = "Course map: from the lot, over the bridge, right and once around the lake, then back over the bridge";
     box.replaceChildren(img);
   }
-}, { rootMargin: "900px 0px" });
+}, { rootMargin: "2500px 0px" });
 near.observe(box);
 </script>
 </body>

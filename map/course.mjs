@@ -3,7 +3,7 @@
 // and the course line. Loaded only when the visitor scrolls near it.
 import * as maplibregl from "./maplibre-gl.mjs";
 
-const YARD = 4.167, LAP_MS = 22000, HOLD_MS = 3500;
+const YARD = 4.167, LAP_MS = 8000, HOLD_MS = 2000;
 const GOLD = "#F2C14E", INK = "#F4EFE6", BG = "#0B0D14";
 const box = document.getElementById("course-map");
 const milesEl = document.getElementById("course-miles");
@@ -119,7 +119,7 @@ export async function start() {
     steps.forEach((el, i) => el.classList.toggle("on", i === s));
   }
   function frame(now) {
-    ms += Math.min(100, now - last); last = now;
+    ms += Math.min(500, now - last); last = now;
     if (ms > LAP_MS + HOLD_MS) ms = 0;
     draw();
     raf = requestAnimationFrame(frame);
