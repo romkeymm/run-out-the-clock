@@ -69,6 +69,7 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap}
 nav .links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:600}
 nav .links a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#14110A;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn[hidden]{display:none}
 .btn:hover{background:var(--gold2)}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:3px}
 /* hero */
@@ -138,6 +139,36 @@ nav .links a:hover{color:var(--ink)}
 .card ul{margin:10px 0 0;padding-left:20px}
 .card li{margin:6px 0}
 .tag{display:inline-block;font-size:13px;font-weight:700;color:#14110A;background:var(--gold);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+/* course map (map/course.mjs) */
+.course{padding:0;overflow:hidden}
+.course-text{padding:clamp(22px,3vw,32px)}
+.course-text p{margin:0;max-width:70ch}
+.course-stage{position:relative;height:clamp(440px,72vh,680px);background:#171B24;border-block:1px solid var(--line)}
+#course-map{position:absolute;inset:0;font:12px/1.4 Inter,sans-serif}
+#course-map .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#course-hud{position:absolute;left:14px;top:14px;z-index:3;pointer-events:none;text-shadow:0 0 10px var(--bg),0 0 4px var(--bg)}
+#course-hud b{display:block;font:400 clamp(40px,6vw,64px)/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+#course-hud span{color:var(--gold);font-weight:700;font-size:15px}
+.course-foot{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;padding:clamp(18px,2.4vw,26px) clamp(22px,3vw,32px)}
+.course #course-steps{list-style:none;counter-reset:s;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 28px;flex:1 1 420px}
+.course #course-steps li{counter-increment:s;margin:0;color:var(--muted);font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;transition:color .3s}
+#course-steps li::before{content:counter(s);font:400 26px/1 Anton,sans-serif;color:var(--gold)}
+.course #course-steps li.on{color:var(--ink)}
+.course-btns{display:flex;gap:10px;flex-wrap:wrap}
+.cm-label{color:var(--ink);font:700 13px/1.25 Inter,sans-serif;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg);pointer-events:none;white-space:nowrap}
+.cm-label b{display:block;font:400 20px/1.1 Anton,sans-serif;text-transform:uppercase;color:var(--gold)}
+.cm-pin{width:18px;height:18px;border-radius:50%;background:var(--ink);border:5px solid var(--bg);outline:2px solid var(--ink)}
+.cm-run{width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid var(--bg);pointer-events:none}
+.cm-run.lead{width:20px;height:20px;background:#fff;border-width:3px;box-shadow:0 0 0 4px rgba(242,193,78,.45)}
+#course-map .maplibregl-ctrl-group{background:var(--tile);border:1px solid var(--line)}
+#course-map .maplibregl-ctrl-group button{width:40px;height:40px}
+#course-map .maplibregl-ctrl-group button+button{border-top-color:var(--line)}
+#course-map .maplibregl-ctrl-group .maplibregl-ctrl-icon{filter:invert(1)}
+#course-map .maplibregl-ctrl-attrib{color:#222;border-bottom:0}
+#course-map details:not(.maplibregl-compact-show){padding:0}
+#course-map .maplibregl-ctrl-attrib-button{min-height:0;display:block}
+#course-map .maplibregl-ctrl-attrib-button::after{content:none}
+#course-map .maplibregl-ctrl-attrib a{color:#222}
 /* faq */
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
@@ -286,11 +317,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div>
   <div class="wrap" id="course" style="margin-top:28px">
-    <div class="card">
-      <h3>The course</h3>
-      <p style="margin:0 0 8px">From the lot, take the trail across the bridge. Turn right, go once around the lake, then cross back over the bridge to the lot. That's one yard.</p>
-      <p style="margin:0 0 18px"><strong>The course isn't marked, so save this map to your phone.</strong></p>
-      <a href="course-map.png"><img src="course-map.png" alt="Course map: from the lot outside of the gates, over the bridge, right and counterclockwise around the lake at Raccoon River Park, then back over the bridge" width="1200" height="1603" loading="lazy" style="display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px"></a>
+    <div class="card course">
+      <div class="course-text">
+        <h3>The course</h3>
+        <p>From the lot, take the trail across the bridge. Turn right, go once around the lake, then cross back over the bridge to the lot. That's one yard.</p>
+        <p style="margin-top:8px"><strong>The course isn't marked, so save the map to your phone.</strong></p>
+      </div>
+      <div class="course-stage">
+        <div id="course-map" role="region" aria-label="Interactive course map: from the lot outside of the gates, over the bridge, right and counterclockwise around the lake at Raccoon River Park, then back over the bridge"><noscript><img class="fallback" src="course-map.png" alt="Course map"></noscript></div>
+        <div id="course-hud" aria-hidden="true" hidden><b id="course-miles">0.000</b><span>Miles. One Yard.</span></div>
+      </div>
+      <div class="course-foot">
+        <ol id="course-steps"><li>Cross the bridge</li><li>Turn right, once around the lake</li><li>Cross back to the lot</li></ol>
+        <div class="course-btns">
+          <button class="btn ghost" type="button" id="course-play" hidden>Pause</button>
+          <a class="btn ghost" href="course-map.png" download="Run-Out-the-Clock-Course-Map.png">Save the Map</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -583,6 +626,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     }
   });
 }
+</script>
+<script type="module">
+// Course map: load it when the visitor gets near; show the plain map image if it can't run.
+const box = document.getElementById("course-map");
+const near = new IntersectionObserver(async seen => {
+  if (!seen.some(e => e.isIntersecting)) return;
+  near.disconnect();
+  try {
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "map/maplibre-gl.css";
+    const styled = new Promise((ok, no) => { css.onload = ok; css.onerror = no; });
+    document.head.prepend(css);
+    const [m] = await Promise.all([import("./map/course.mjs"), styled]);
+    await m.start();
+    document.getElementById("course-play").hidden = false;
+  } catch (x) {
+    console.error(x);
+    const img = new Image();
+    img.className = "fallback"; img.src = "course-map.png";
+    img.alt = "Course map: from the lot, over the bridge, right and once around the lake, then back over the bridge";
+    box.replaceChildren(img);
+  }
+}, { rootMargin: "900px 0px" });
+near.observe(box);
 </script>
 </body>
 </html>
