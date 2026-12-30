@@ -182,6 +182,7 @@ details p{margin:10px 0 0;color:var(--muted);max-width:70ch}
 /* rsvp */
 .rsvp{max-width:680px;margin:0 auto}
 form{margin-top:28px;display:grid;gap:20px}
+form[hidden]{display:none}
 label{font-weight:600;display:block;margin-bottom:8px}
 label small{color:var(--muted);font-weight:400}
 input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-height:48px}
@@ -611,6 +612,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       const box = document.getElementById("done");
       document.getElementById("done-msg").textContent = msg;
       box.hidden = false;
+      box.scrollIntoView({ block: "center" });
     };
     const summary = picked.length === 12 ? "all 12 yards" : `${picked.length} yard${picked.length > 1 ? "s" : ""} (${picked.join(", ")})`;
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
